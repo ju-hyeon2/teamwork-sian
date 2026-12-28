@@ -45,7 +45,12 @@ html{scroll-padding-top:calc(var(--top) + 20px)}
 .top::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:rgba(249,248,244,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 @media(max-width:640px){:root{--top:64px}}
 
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4vw,60px) var(--gap)}
+/* 글자는 늘 사진 아래 왼쪽, 이름 / 용도와 지역 / 연도 세 줄로 같은 자리에 둔다. --rows는 글자와 다음 사진 사이 */
+:root{--rows:clamp(32px,2.8vw,40px)}
+.cap{display:block;margin-top:12px;font-size:16px;line-height:1.4;color:var(--muted)}
+.cap>span{display:block}
+.cap .name{margin:0;font-size:18px;line-height:1.4}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--rows) var(--gap)}
 .grid img{aspect-ratio:3/2;object-fit:cover}
 .name{display:block;margin-top:14px;font-size:20px;font-weight:600;line-height:1.35;color:var(--ink)}
 .meta{display:flex;gap:14px;font-size:16px;color:var(--muted)}
@@ -88,7 +93,7 @@ html{scroll-padding-top:calc(var(--top) + 20px)}
 <div class="shots wrap"><div class="row"><figure class="p" style="--r:0.7499"><img src="img/29.jpg" width="1280" height="1707" alt="드네 피부과 공간 사진 1"></figure><figure class="p" style="--r:0.7499"><img src="img/135.jpg" width="1280" height="1707" alt="드네 피부과 공간 사진 2"></figure><figure class="p" style="--r:0.7499"><img src="img/160.jpg" width="1280" height="1707" alt="드네 피부과 공간 사진 3"></figure><figure class="p" style="--r:0.7499"><img src="img/43.jpg" width="1280" height="1707" alt="드네 피부과 공간 사진 4"></figure><figure class="p" style="--r:0.7499"><img src="img/136.jpg" width="1280" height="1707" alt="드네 피부과 공간 사진 5"></figure></div>
 <div class="row"><figure class="p" style="--r:0.7499"><img src="img/163.jpg" width="1280" height="1707" alt="드네 피부과 공간 사진 6" loading=lazy></figure><figure class="p" style="--r:0.7499"><img src="img/99.jpg" width="1280" height="1707" alt="드네 피부과 공간 사진 7" loading=lazy></figure><figure class="p" style="--r:0.7499"><img src="img/140.jpg" width="1280" height="1707" alt="드네 피부과 공간 사진 8" loading=lazy></figure><figure class="p" style="--r:0.7499"><img src="img/171.jpg" width="1280" height="1707" alt="드네 피부과 공간 사진 9" loading=lazy></figure><figure class="p" style="--r:0.7499"><img src="img/77.jpg" width="1280" height="1707" alt="드네 피부과 공간 사진 10" loading=lazy></figure></div></div>
 <section class="more wrap"><div class="bar"><h2>다른 상업 공간</h2><a class="line" href="projects.html">전체 프로젝트</a></div>
-<ul class="grid"><li><a href="bomon.html"><img src="img/180.jpg" width="1920" height="1280" alt="봄온 아카데미 공간 사진" style="object-position:50% 50%" loading=lazy><span class="name">봄온 아카데미</span><span class="meta"><span>상업</span><span>강남구</span><span>2026</span></span></a></li><li><a href="grand.html"><img src="img/122.jpg" width="1280" height="853" alt="그랜드 비뇨기과 공간 사진" style="object-position:50% 50%" loading=lazy><span class="name">그랜드 비뇨기과</span><span class="meta"><span>상업</span><span>판교</span><span>2024</span></span></a></li><li><a href="gimcheon.html"><img src="img/150.jpg" width="1920" height="1280" alt="김천 실내 체육관 공간 사진" style="object-position:50% 50%" loading=lazy><span class="name">김천 실내 체육관</span><span class="meta"><span>상업</span><span>김천</span><span>2020-2025</span></span></a></li></ul></section>
+<ul class="grid"><li><a href="bomon.html"><img src="img/180.jpg" width="1920" height="1280" alt="봄온 아카데미 공간 사진" style="object-position:50% 50%" loading=lazy><span class="cap"><span class="name">봄온 아카데미</span><span>상업, 강남구</span><span>2026</span></span></a></li><li><a href="grand.html"><img src="img/122.jpg" width="1280" height="853" alt="그랜드 비뇨기과 공간 사진" style="object-position:50% 50%" loading=lazy><span class="cap"><span class="name">그랜드 비뇨기과</span><span>상업, 판교</span><span>2024</span></span></a></li><li><a href="gimcheon.html"><img src="img/150.jpg" width="1920" height="1280" alt="김천 실내 체육관 공간 사진" style="object-position:50% 50%" loading=lazy><span class="cap"><span class="name">김천 실내 체육관</span><span>상업, 김천</span><span>2020-2025</span></span></a></li></ul></section>
 <section class="ask" id="contact"><div class="wrap"><h2>문의</h2><div><p>궁금한 점이 있으시면 언제든 편하게 문의해 주시기 바랍니다.</p><p class="act"><a class="go" href="contact.html">프로젝트 문의하기</a><a class="line" href="mailto:teamworkliving@naver.com">teamworkliving@naver.com</a></p></div></div></section>
 </main>
 <footer class="end wrap">© 2025 TEAMWORK. All rights reserved.</footer>

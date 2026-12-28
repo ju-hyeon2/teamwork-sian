@@ -45,7 +45,12 @@ html{scroll-padding-top:calc(var(--top) + 20px)}
 .top::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:rgba(249,248,244,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 @media(max-width:640px){:root{--top:64px}}
 
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4vw,60px) var(--gap)}
+/* 글자는 늘 사진 아래 왼쪽, 이름 / 용도와 지역 / 연도 세 줄로 같은 자리에 둔다. --rows는 글자와 다음 사진 사이 */
+:root{--rows:clamp(32px,2.8vw,40px)}
+.cap{display:block;margin-top:12px;font-size:16px;line-height:1.4;color:var(--muted)}
+.cap>span{display:block}
+.cap .name{margin:0;font-size:18px;line-height:1.4}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--rows) var(--gap)}
 .grid img{aspect-ratio:3/2;object-fit:cover}
 .name{display:block;margin-top:14px;font-size:20px;font-weight:600;line-height:1.35;color:var(--ink)}
 .meta{display:flex;gap:14px;font-size:16px;color:var(--muted)}
@@ -59,16 +64,12 @@ a:focus-visible .im img{transform:scale(var(--z))}
 @media(hover:hover){a:hover .im img{transform:scale(var(--z));transition-duration:800ms}}
 @media(prefers-reduced-motion:reduce){.im img,a:hover .im img,a:focus-visible .im img{transform:none;transition:none}}
 
-.mix{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(40px,4.4vw,64px) var(--gap)}
+.mix{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--rows) var(--gap)}
 .w8{grid-column:span 8}.w4{grid-column:span 4}.w12{grid-column:1/-1}
 .tile{display:block}
 .tile .im{height:46vw;max-height:700px}
 .tile .im img{height:100%;object-fit:cover}
-/* 글자는 늘 사진 아래 왼쪽, 이름 / 용도와 지역 / 연도 세 줄로 같은 자리에 둔다 */
-.tile .cap{display:block;margin-top:16px;font-size:16px;line-height:1.55;color:var(--muted)}
-.tile .cap>span{display:block}
-.tile .name{margin:0;font-size:18px;font-weight:600;line-height:1.5;color:var(--ink)}
-@media(max-width:760px){.mix>li{grid-column:1/-1}.tile .im{height:auto;max-height:none;aspect-ratio:4/3}.w4 .tile .im{aspect-ratio:4/5}.tile .cap{margin-top:14px}}
+@media(max-width:760px){.mix>li{grid-column:1/-1}.tile .im{height:auto;max-height:none;aspect-ratio:4/3}.w4 .tile .im{aspect-ratio:4/5}}
 
 .about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px var(--gap);margin-top:var(--section);padding-top:28px;border-top:1px solid var(--rule)}
 .about h2,.ask h2{font-size:24px;font-weight:600;line-height:1.35}
