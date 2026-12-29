@@ -80,6 +80,26 @@ html{scroll-padding-top:calc(var(--top) + 20px)}
 @media(max-width:900px){.info{grid-template-columns:minmax(0,1fr)}.info .txt{grid-column:auto}.more .grid>:nth-child(3){display:none}}
 @media(max-width:560px){.more .grid>:nth-child(3){display:block}}
 
+.shots img{cursor:zoom-in}
+.big{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:#f9f8f4;overflow:hidden;outline:0}
+.big::backdrop{background:none}
+.big .bg{position:absolute;inset:0;background:#1d1916}
+.big .track{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;touch-action:pan-x pinch-zoom;outline:0}
+.big .track::-webkit-scrollbar{display:none}
+.big .s{flex:0 0 100%;height:100%;display:flex;padding:64px 76px;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;scrollbar-width:none}
+.big .s img{margin:auto;flex:none;width:min(100%,calc((100vh - 128px)*var(--r)),var(--n));height:auto;aspect-ratio:var(--r);background:none}
+@supports(height:100dvh){.big .s img{width:min(100%,calc((100dvh - 128px)*var(--r)),var(--n))}}
+.big .s.z{overflow:auto;padding:0;touch-action:pan-x pan-y pinch-zoom}
+.big .s.z img{width:var(--zw)}
+.big button{position:absolute;display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;color:inherit;background:rgba(29,25,22,.55);cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 160ms ease}
+.big button:active{transform:scale(.95)}
+.big button:focus-visible{outline:2px solid #f9f8f4;outline-offset:2px}
+.big button[disabled]{visibility:hidden}
+.big .x{top:8px;right:12px}.big .prev{left:12px;top:calc(50% - 26px)}.big .next{right:12px;top:calc(50% - 26px)}
+.big .tip{display:none;position:absolute;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom));text-align:center;font-size:15px;pointer-events:none}
+@media(hover:hover){.big button:hover{background:rgba(76,69,62,.9)}}
+@media(pointer:coarse){.big .prev,.big .next{display:none}.big .tip{display:block}.big .s{padding:64px 0}.big:has(.z) .tip{display:none}}
+
 @media(max-width:640px){.row{flex-wrap:wrap}.row>.l{flex-basis:100%}.row>.p{flex-basis:calc(50% - var(--gap))}}
 .draft{background:var(--ink);color:var(--paper);font-size:14px;line-height:1.4;padding:8px var(--gutter);text-align:center}</style>
 </head>
@@ -98,6 +118,67 @@ html{scroll-padding-top:calc(var(--top) + 20px)}
 <section class="more wrap"><div class="bar"><h2>다른 주거 공간</h2><a class="line" href="projects.html">전체 프로젝트</a></div>
 <ul class="grid"><li><a href="signal.html"><img src="img/37.jpg" width="1084" height="609" alt="하트시그널4 공간 사진" style="object-position:50% 50%" loading=lazy><span class="cap"><span class="name">하트시그널4</span><span>주거</span><span>2023</span></span></a></li><li><a href="pairing.html"><img src="img/57.jpg" width="1280" height="775" alt="하트페어링 공간 사진" style="object-position:50% 50%" loading=lazy><span class="cap"><span class="name">하트페어링</span><span>주거</span><span>2025</span></span></a></li><li><a href="gwangmyeong.html"><img src="img/83.jpg" width="1920" height="1281" alt="광명주택 공간 사진" style="object-position:50% 50%" loading=lazy><span class="cap"><span class="name">광명주택</span><span>주거, 광명</span><span>2024</span></span></a></li></ul></section>
 <section class="ask" id="contact"><div class="wrap"><h2>문의</h2><div><p>궁금한 점이 있으시면 언제든 편하게 문의해 주시기 바랍니다.</p><p class="act"><a class="go" href="contact.html">프로젝트 문의하기</a><a class="line" href="mailto:teamworkliving@naver.com">teamworkliving@naver.com</a></p></div></div></section>
+<dialog class="big" id="big" aria-label="사진 크게 보기"><div class="bg"></div><div class="track" tabindex="-1"></div><p class="tip">사진을 누르면 더 커집니다</p>
+<button class="prev" type="button" aria-label="이전 사진"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="next" type="button" aria-label="다음 사진"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button class="x" type="button" aria-label="닫기"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></dialog>
+<script>
+(function(){
+  var d=document.getElementById("big"),t=d.querySelector(".track"),bg=d.querySelector(".bg"),P=d.querySelector(".prev"),N=d.querySelector(".next"),
+    pics=[].slice.call(document.querySelectorAll(".shots img")),S=[],now=0,busy=false,
+    calm=matchMedia("(prefers-reduced-motion:reduce)"),touch=matchMedia("(pointer:coarse)"),E="cubic-bezier(.23,1,.32,1)";
+  if(!d.showModal||!d.animate)return;
+  pics.forEach(function(p,i){
+    p.tabIndex=0;p.setAttribute("role","button");p.setAttribute("aria-label",p.alt+", 크게 보기");
+    p.addEventListener("click",function(){open(i)});
+    p.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open(i)}});
+    var s=document.createElement("div"),m=new Image(p.getAttribute("width"),p.getAttribute("height"));
+    m.style.setProperty("--r",m.width/m.height);m.style.setProperty("--n",m.width+"px");s.className="s";m.alt=p.alt;m.draggable=false;s.appendChild(m);t.appendChild(s);S.push(s);
+  });
+  function load(i){[i,i-1,i+1].forEach(function(k){var m=S[k]&&S[k].firstChild;if(m&&!m.src)m.src=pics[k].src})}
+  function small(s){if(s.classList.contains("z")){s.classList.remove("z");s.scrollTo(0,0)}}
+  function mark(){P.disabled=now===0;N.disabled=now===S.length-1;load(now)}
+  function go(i,smooth){i=Math.max(0,Math.min(S.length-1,i));if(smooth)now=i;t.scrollTo({left:i*t.clientWidth,behavior:smooth&&!calm.matches?"smooth":"instant"});mark()}
+  // 작은 사진 자리와 큰 사진 자리를 이어 준다
+  function from(p,m){var a=p.getBoundingClientRect(),b=m.getBoundingClientRect();return "translate("+(a.left+a.width/2-b.left-b.width/2)+"px,"+(a.top+a.height/2-b.top-b.height/2)+"px) scale("+a.width/b.width+")"}
+  function open(i){
+    if(d.open)return;
+    history.scrollRestoration="manual";history.pushState({big:1},"");
+    now=i;d.showModal();t.focus();go(i);
+    var m=S[i].firstChild;
+    bg.animate({opacity:[0,1]},{duration:250,easing:"ease"});
+    m.animate(calm.matches?{opacity:[0,1]}:{transform:[from(pics[i],m),"none"]},{duration:calm.matches?200:360,easing:E});
+  }
+  function shut(){
+    if(!d.open||busy)return;busy=true;
+    var p=pics[now],m=S[now].firstChild,r=p.getBoundingClientRect(),top=document.querySelector(".top").offsetHeight;
+    if(r.bottom<top+40||r.top>innerHeight-40)p.scrollIntoView({block:"center",behavior:"instant"});
+    var end=calm.matches||S[now].classList.contains("z")?{opacity:[1,0]}:{transform:["none",from(p,m)]};
+    bg.animate({opacity:[1,0]},{duration:240,easing:"ease",fill:"forwards"});
+    var a=m.animate(end,{duration:260,easing:E,fill:"forwards"});
+    a.onfinish=function(){d.close();d.getAnimations({subtree:true}).forEach(function(x){x.cancel()});small(S[now]);p.focus({preventScroll:true});history.scrollRestoration="auto";busy=false};
+  }
+  function back(){if(!busy){if(history.state&&history.state.big)history.back();else shut()}}
+  addEventListener("popstate",shut);
+  d.addEventListener("cancel",function(e){e.preventDefault();back()});
+  d.querySelector(".x").addEventListener("click",back);
+  P.addEventListener("click",function(){go(now-1,true)});N.addEventListener("click",function(){go(now+1,true)});
+  d.addEventListener("keydown",function(e){
+    if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();go(now+(e.key==="ArrowLeft"?-1:1),true)}
+    else if(/^(PageUp|PageDown|Home|End|ArrowUp|ArrowDown)$/.test(e.key))e.preventDefault();
+  });
+  var w;t.addEventListener("scroll",function(){clearTimeout(w);w=setTimeout(function(){if(!d.open||busy)return;var i=Math.round(t.scrollLeft/t.clientWidth);if(i!==now){small(S[now]);now=i}S.forEach(function(s,k){if(k!==now)small(s)});mark()},140)},{passive:true});
+  d.addEventListener("wheel",function(e){if(Math.abs(e.deltaY)>=Math.abs(e.deltaX))e.preventDefault()},{passive:false});
+  addEventListener("resize",function(){if(d.open){small(S[now]);go(now)}});
+  t.addEventListener("click",function(e){
+    var s=e.target.closest(".s"),m=e.target;
+    if(m.tagName!=="IMG")return back();
+    if(!touch.matches)return;
+    if(s.classList.contains("z"))return small(s);
+    var r=m.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,k=2.4;
+    s.style.setProperty("--zw",r.width*k+"px");s.classList.add("z");
+    s.scrollTo(r.width*k*x-s.clientWidth/2,r.height*k*y-s.clientHeight/2);
+  });
+})();
+</script>
 </main>
 <footer class="end wrap">© 2025 TEAMWORK. All rights reserved.</footer>
 </body>
